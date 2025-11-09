@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spice Republic – Culinary Excellence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==== RESET & ROOT ==== */
+    *{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --bg:#ffffff;
+      --light:#fff9f0;
+      --dark:#1f2937;
+      --accent:#f97316;
+      --accent-light:#fed7aa;
+      --gradient-1:linear-gradient(135deg,#fed7aa 0%,#fb923c 100%);
+      --gradient-2:linear-gradient(135deg,#fdba74 0%,#f97316 100%);
+      --gradient-3:linear-gradient(135deg,#fde68a 0%,#f59e0b 100%);
+      --glass:rgba(255,255,255,.85);
+      --shadow:0 8px 32px rgba(0,0,0,.12);
+    }
+    body{
+      font-family:'Poppins',sans-serif;
+      background:var(--bg);
+      color:var(--dark);
+      overflow-x:hidden;
+      line-height:1.6;
+    }
+
+    /* ==== ANIMATED BG ==== */
+    .bg-animation{
+      position:fixed;top:0;left:0;width:100%;height:100%;
+      background:var(--gradient-1);
+      background-size:400% 400%;
+      animation:gradientShift 18s ease infinite;
+      opacity:.12;z-index:-1;
+    }
+    @keyframes gradientShift{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    /* ==== NAVBAR ==== */
+    .navbar{
+      position:fixed;top:0;width:100%;padding:1rem 5%;
+      display:flex;justify-content:space-between;align-items:center;
+      z-index:1000;transition:all .4s;backdrop-filter:blur(12px);
+      background:rgba(255,255,255,.9);
+      border-bottom:1px solid rgba(0,0,0,.05);
+    }
+    .navbar.scrolled{
+      background:rgba(255,255,255,.98);padding:.8rem 5%;
+      box-shadow:0 5px 20px rgba(0,0,0,.08);
+    }
+    .nav-logo{
+      font-size:1.8rem;font-weight:700;
+      background:var(--gradient-2);-webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .nav-links{
+      display:flex;gap:2rem;list-style:none;
+    }
+    .nav-links a{
+      color:var(--dark);text-decoration:none;font-weight:500;
+      position:relative;transition:.3s;
+    }
+    .nav-links a::after{
+      content:'';position:absolute;bottom:-5px;left:0;
+      width:0;height:2px;background:var(--accent);transition:.3s;
+    }
+    .nav-links a:hover::after{width:100%}
+
+    .auth-buttons button{
+      padding:10px 20px;border:none;border-radius:50px;
+      font-weight:600;cursor:pointer;transition:.4s;margin-left:10px;
+    }
+    #loginBtn{
+      background:transparent;color:var(--accent);
+      border:2px solid var(--accent);
+    }
+    #signupBtn{
+      background:var(--accent);color:white;
+    }
+    #loginBtn:hover{background:var(--accent);color:white}
+    #signupBtn:hover{transform:translateY(-3px);
+      box-shadow:0 10px 20px rgba(249,115,22,.35)}
+
+    .hamburger{display:none;flex-direction:column;cursor:pointer}
+    .hamburger span{width:25px;height:3px;background:var(--accent);
+      margin:4px 0;transition:.3s;border-radius:3px}
+
+    /* ==== HERO ==== */
+    .hero{
+      height:100vh;display:flex;flex-direction:column;
+      justify-content:center;align-items:center;text-align:center;
+      padding:0 20px;position:relative;overflow:hidden;
+      background:url('bg-image.jpg')
+        center/cover no-repeat;
+    }
+    .hero::before{
+      content:'';position:absolute;top:0;left:0;width:100%;height:100%;
+      background:rgba(0,0,0,.45);z-index:1;
+    }
+    .hero-content{
+      position:relative;z-index:2;max-width:900px;
+      animation:fadeInUp 1.2s ease-out;
+    }
+    .hero h1{
+      font-size:4.5rem;margin-bottom:1rem;
+      background:var(--gradient-3);-webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+   :1.2s ease-out;
+    }
+    .hero p{
+      font-size:1.3rem;margin-bottom:2rem;color:#f8fafc;
+      animation:fadeInUp 1.5s ease-out;
+    }
+    .cta-button{
+      padding:14px 40px;background:var(--accent);color:white;
+      text-decoration:none;border-radius:50px;font-weight:600;
+      font-size:1.1rem;transition:.4s;display:inline-block;
+      box-shadow:0 10px 30px rgba(249,115,22,.4);
+    }
+    .cta-button:hover{
+      transform:translateY(-5px);
+      box-shadow:0 15px 40px rgba(249,115,22,.6);
+    }
+
+    /* ==== MENU ==== */
+    .menu{padding:100px 5%;text-align:center;background:var(--light);}
+    .section-title{
+      font-size:3rem;margin-bottom:3rem;
+      background:var(--gradient-2);-webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .menu-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;max-width:1200px;margin:auto;
+    }
+    .menu-card{
+      background:var(--glass);border-radius:20px;overflow:hidden;
+      backdrop-filter:blur(10px);border:1px solid rgba(0,0,0,.08);
+      transition:.5s;opacity:0;
+      animation:fadeInUp .8s ease-out forwards;
+    }
+    .menu-card:nth-child(1){animation-delay:.1s}
+    .menu-card:nth-child(2){animation-delay:.2s}
+    .menu-card:nth-child(3){animation-delay:.3s}
+    .menu-card:nth-child(4){animation-delay:.4s}
+    .menu-card:nth-child(5){animation-delay:.5s}
+    .menu-card:nth-child(6){animation-delay:.6s}
+    .menu-card:hover{
+      transform:translateY(-15px);box-shadow:var(--shadow);
+    }
+    .menu-card img{
+      width:100%;height:200px;object-fit:cover;transition:.5s;
+    }
+    .menu-card:hover img{transform:scale(1.1)}
+    .menu-card h3{margin:15px 0 10px;font-size:1.5rem}
+    .price{color:var(--accent);font-weight:700;font-size:1.3rem}
+
+    /* ==== SPECIAL ORDER ==== */
+    .special-order{
+      padding:100px 5%;text-align:center;
+      background:linear-gradient(135deg,rgba(254,215,170,.3),rgba(251,146,60,.2));
+    }
+    .form-container{
+      max-width:500px;margin:auto;background:var(--glass);
+      padding:40px;border-radius:20px;backdrop-filter:blur(12px);
+      border:1px solid rgba(0,0,0,.08);box-shadow:var(--shadow);
+    }
+    .form-group{margin-bottom:20px;text-align:left}
+    label{display:block;margin-bottom:8px;font-weight:500;color:var(--dark)}
+    input,textarea{
+      width:100%;padding:12px;border:1px solid #e5e7eb;border-radius:10px;
+      background:#fff;color:var(--dark);font-size:1rem;
+    }
+    input::placeholder,textarea::placeholder{color:#9ca3af}
+    .submit-btn{
+      background:var(--gradient-3);color:white;padding:14px 30px;
+      border:none;border-radius:50px;font-weight:600;cursor:pointer;
+      width:100%;font-size:1.1rem;transition:.4s;
+    }
+    .submit-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 25px rgba(245,158,11,.45);
+    }
+    .result-container{
+      margin-top:30px;padding:25px;background:var(--glass);
+      border-radius:15px;backdrop-filter:blur(10px);
+      border:1px solid rgba(0,0,0,.08);
+      animation:fadeIn .6s ease-out;
+    }
+    .total-price{font-size:1.5rem;margin-top:15px;color:var(--accent)}
+
+    /* ==== CONTACT PAGE ==== */
+    .contact-page {
+      padding: 120px 5%;
+      background: var(--light);
+      text-align: center;
+    }
+    .contact-subtitle {
+      font-size: 1.2rem;
+      color: #6b7280;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      line-height: 1.7;
+    }
+    .contact-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .contact-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+    .info-card {
+      background: var(--glass);
+      padding: 30px 20px;
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0,0,0,.08);
+      transition: all 0.4s ease;
+      box-shadow: var(--shadow);
+    }
+    .info-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 40px rgba(249,115,22,.2);
+    }
+    .info-icon {
+      width: 60px; height: 60px;
+      background: var(--gradient-2);
+      color: white;
+      font-size: 1.5rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      box-shadow: 0 8px 20px rgba(249,115,22,.3);
+    }
+    .info-card h3 {
+      margin: 15px 0 10px;
+      font-size: 1.4rem;
+      color: var(--dark);
+    }
+    .info-card p {
+      color: #4b5563;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .form-map-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .contact-form-container {
+      background: var(--glass);
+      padding: 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: var(--shadow);
+      text-align: left;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--dark);
+      font-size: 0.95rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      background: #fff;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(249,115,22,.2);
+    }
+    .submit-btn {
+      background: var(--gradient-2);
+      color: white;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.4s ease;
+      margin-top: 10px;
+    }
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(249,115,22,.4);
+    }
+    .send-icon {
+      width: 20px; height: 20px;
+      fill: currentColor;
+    }
+    .success-message {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #ecfdf5;
+      color: #065f46;
+      padding: 16px;
+      border-radius: 12px;
+      margin-top: 20px;
+      border: 1px solid #86efac;
+    }
+    .success-message svg {
+      width: 24px; height: 24px;
+      fill: #16a34a;
+    }
+    .map-container {
+      height: 420px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0,0,0,.08);
+    }
+    .map-container iframe {
+      border-radius: 20px;
+    }
+
+    /* ==== FOOTER ==== */
+    .footer{
+      text-align:center;padding:30px;background:#1f2937;
+      font-size:.9rem;color:#e2e8f0;
+    }
+
+    /* ==== MODALS ==== */
+    .modal{
+      display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+      background:rgba(0,0,0,.65);backdrop-filter:blur(8px);
+      justify-content:center;align-items:center;z-index:2000;
+      animation:fadeIn .4s ease-out;
+    }
+    .modal.active{display:flex}
+    .modal-content{
+      background:var(--glass);padding:40px;border-radius:20px;
+      width:90%;max-width:420px;text-align:center;backdrop-filter:blur(15px);
+      border:1px solid rgba(0,0,0,.08);box-shadow:var(--shadow);
+      position:relative;animation:modalPop .5s ease-out;
+    }
+    @keyframes modalPop{
+      from{transform:scale(.7);opacity:0}
+      to{transform:scale(1);opacity:1}
+    }
+    .close-modal{
+      position:absolute;top:15px;right:20px;font-size:1.5rem;
+      cursor:pointer;color:var(--dark);transition:.3s;
+    }
+    .close-modal:hover{color:var(--accent);transform:rotate(90deg)}
+    .modal h2{
+      margin-bottom:20px;background:var(--gradient-2);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      font-size:2rem;
+    }
+    .modal input{margin:10px 0;background:#fff;border:1px solid #e5e7eb}
+    .modal button{margin-top:15px;background:var(--accent);color:white}
+    .switch-form{margin-top:20px;color:#6b7280}
+    .switch-form a{color:var(--accent);text-decoration:none;font-weight:600}
+
+    /* ==== ANIMATIONS ==== */
+    @keyframes fadeInUp{
+      from{opacity:0;transform:translateY(30px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    @keyframes fadeIn{from{opacity:0} to{opacity:1}}
+
+    /* ==== RESPONSIVE ==== */
+    @media(max-width:992px){
+      .form-map-grid{grid-template-columns:1fr}
+      .map-container{height:350px}
+    }
+    @media(max-width:768px){
+      .nav-links,.auth-buttons{display:none}
+      .hamburger{display:flex}
+      .hero h1{font-size:3rem}
+      .menu-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:576px){
+      .form-row{grid-template-columns:1fr}
+      .contact-form-container{padding:30px 20px}
+      .hero h1{font-size:2.5rem}
+      .modal-content{padding:30px 20px}
+    }
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+
+  <!-- Animated BG -->
+  <div class="bg-animation"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">Spice Republic</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#special-order">Special Order</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="auth-buttons">
+      <button id="loginBtn">Login</button>
+      <button id="signupBtn">Sign Up</button>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Welcome to Spice Republic</h1>
+      <p>Experience authentic flavors and exceptional dining in a warm, welcoming atmosphere.</p>
+      <a href="#menu" class="cta-button">Explore Our Menu</a>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu" class="menu">
+    <h2 class="section-title">Our Menu</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Burger">
+        <h3>Gourmet Burger</h3>
+        <p>Juicy beef patty with fresh lettuce, tomato, and our special sauce</p>
+        <span class="price">Rs. 199</span>
+      </div>
+      <div class="menu-card">
+        <img src="Creamy Pasta.jpg" alt="Pasta">
+        <h3>Creamy Pasta</h3>
+        <p>Al dente pasta in a rich, creamy sauce with fresh basil</p>
+        <span class="price">Rs. 599</span>
+      </div>
+      <div class="menu-card">
+        <img src="Margherita Pizza.avif" alt="Pizza">
+        <h3>Margherita Pizza</h3>
+        <p>Crispy crust with fresh mozzarella, tomato, and basil</p>
+        <span class="price">Rs. 1099</span>
+      </div>
+      <div class="menu-card">
+        <img src="Grilled Chicken.jpg" alt="Chicken">
+        <h3>Grilled Chicken</h3>
+        <p>Tender grilled chicken breast with seasonal vegetables</p>
+        <span class="price">Rs. 1799</span>
+      </div>
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Salad">
+        <h3>Caesar Salad</h3>
+        <p>Crisp romaine with parmesan, croutons, and creamy dressing</p>
+        <span class="price">Rs. 99</span>
+      </div>
+      <div class="menu-card">
+        <img src="Chocolate Cake.jpg" alt="Cake">
+        <h3>Chocolate Cake</h3>
+        <p>Rich, decadent chocolate cake with ganache topping</p>
+        <span class="price">Rs. 1199</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Order -->
+  <section id="special-order" class="special-order">
+    <h2 class="section-title">Create Your Special Order</h2>
+    <div class="form-container">
+      <form id="orderForm">
+        <div class="form-group">
+          <label for="itemName">Special Item Name:</label>
+          <input type="text" id="itemName" placeholder="e.g., Spicy Tacos" required>
+        </div>
+        <div class="form-group">
+          <label for="quantity">Quantity:</label>
+          <input type="number" id="quantity" min="1" value="1" required>
+        </div>
+        <div class="form-group">
+          <label for="instructions">Special Instructions:</label>
+          <textarea id="instructions" placeholder="e.g., Extra spicy, no onions"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Calculate Price</button>
+      </form>
+
+      <div id="resultContainer" class="result-container hidden">
+        <h3>Your Order Summary</h3>
+        <div class="order-details">
+          <p><strong>Item:</strong> <span id="resultItem"></span></p>
+          <p><strong>Quantity:</strong> <span id="resultQuantity"></span></p>
+          <p><strong>Price per Item:</strong> Rs.<span id="resultPrice"></span></p>
+          <p id="instructionsDisplay"></p>
+          <div class="total-price"><strong>Estimated Total: Rs.<span id="totalPrice"></span></strong></div>
+        </div>
+        <button id="resetBtn" class="submit-btn">Order Another</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Page -->
+  <section id="contact" class="contact-page">
+    <div class="container">
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="contact-subtitle">We'd love to hear from you! Whether it's a reservation, feedback, or just a hello.</p>
+
+      <div class="contact-wrapper">
+        <!-- Info Cards -->
+        <div class="contact-info-grid">
+          <div class="info-card">
+            <div class="info-icon">Location</div>
+            <h3>Visit Us</h3>
+            <p>Shop No. 305, NIT-5<br>Opp. Gurudwara, Faridabad<br>Haryana, India</p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">Phone</div>
+            <h3>Call Us</h3>
+            <p>+91 121-0001-789<br>Available: 9AM - 11PM</p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">Email</div>
+            <h3>Email Us</h3>
+            <p>info@spicerepublic.com<br>support@spicerepublic.com</p>
+          </div>
+        </div>
+
+        <!-- Form + Map -->
+        <div class="form-map-grid">
+          <div class="contact-form-container">
+            <form id="contactForm" class="contact-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Full Name</label>
+                  <input type="text" id="name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" placeholder="john@example.com" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" placeholder="Reservation / Feedback / Inquiry">
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" rows="5" placeholder="Write your message here..." required></textarea>
+              </div>
+              <button type="submit" class="submit-btn">
+                <span>Send Message</span>
+                <svg class="send-icon" viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+              </button>
+            </form>
+            <div id="formSuccess" class="success-message hidden">
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <p>Thank you! Your message has been sent.</p>
+            </div>
+          </div>
+
+          <div class="map-container">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.085287834148!2d77.307704!3d28.490063!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce3e6e9e7c4c5%3A0x8f8f8f8f8f8f8f8f!2sFaridabad%2C%20Haryana!5e0!3m2!1sen!2sin!4v1698000000000" 
+              width="100%" 
+              height="100%" 
+              style="border:0;" 
+              allowfullscreen="" 
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2025 Spice Republic. Crafted with Love</p>
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">x</span>
+      <h2>Login</h2>
+      <form id="loginForm">
+        <input type="email" placeholder="Email" required />
+        <input type="password" placeholder="Password" required />
+        <button type="submit" class="submit-btn">Login</button>
+      </form>
+      <div class="switch-form">
+        Don't have an account? <a href="#" id="showSignup">Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div id="signupModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">x</span>
+      <h2>Sign Up</h2>
+      <form id="signupForm">
+        <input type="text" placeholder="Full Name" required />
+        <input type="email" placeholder="Email" required />
+        <input type="password" placeholder="Password" required />
+        <button type="submit" class="submit-btn">Create Account</button>
+      </form>
+      <div class="switch-form">
+        Already have an account? <a href="#" id="showLogin">Login</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>50));
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    const authButtons = document.querySelector('.auth-buttons');
+    hamburger.addEventListener('click',()=>{
+      navLinks.classList.toggle('active');
+      authButtons.classList.toggle('active');
+      hamburger.classList.toggle('active');
+    });
+
+    // Modals
+    const loginBtn=document.getElementById('loginBtn'),signupBtn=document.getElementById('signupBtn');
+    const loginModal=document.getElementById('loginModal'),signupModal=document.getElementById('signupModal');
+    const closeBtns=document.querySelectorAll('.close-modal');
+    const showSignup=document.getElementById('showSignup'),showLogin=document.getElementById('showLogin');
+
+    loginBtn.onclick=()=>loginModal.classList.add('active');
+    signupBtn.onclick=()=>signupModal.classList.add('active');
+    closeBtns.forEach(b=>b.onclick=()=>{loginModal.classList.remove('active');signupModal.classList.remove('active');});
+    showSignup.onclick=e=>{e.preventDefault();loginModal.classList.remove('active');signupModal.classList.add('active');};
+    showLogin.onclick=e=>{e.preventDefault();signupModal.classList.remove('active');loginModal.classList.add('active');};
+    window.onclick=e=>{if(e.target.classList.contains('modal')){loginModal.classList.remove('active');signupModal.classList.remove('active');}};
+
+    // Special Order
+    const menuPrices={'gourmet burger':199,'creamy pasta':599,'margherita pizza':1099,
+                     'grilled chicken':1799,'caesar salad':99,'chocolate cake':1199};
+    const BASE_PRICE=1899;
+    document.getElementById('orderForm').onsubmit=e=>{
+      e.preventDefault();
+      const item=document.getElementById('itemName').value.trim().toLowerCase();
+      const qty=parseInt(document.getElementById('quantity').value);
+      const instr=document.getElementById('instructions').value;
+      const price=menuPrices[item]||BASE_PRICE;
+      const total=price*qty;
+      document.getElementById('resultItem').textContent=item;
+      document.getElementById('resultQuantity').textContent=qty;
+      document.getElementById('resultPrice').textContent=price;
+      document.getElementById('totalPrice').textContent=total;
+      document.getElementById('instructionsDisplay').innerHTML=instr?`<strong>Instructions:</strong> ${instr}`:'';
+      document.getElementById('resultContainer').classList.remove('hidden');
+    };
+    document.getElementById('resetBtn').onclick=()=>{
+      document.getElementById('orderForm').reset();
+      document.getElementById('resultContainer').classList.add('hidden');
+    };
+
+    // Contact Form
+    document.getElementById('contactForm').onsubmit = function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('.submit-btn');
+      const original = btn.innerHTML;
+      btn.innerHTML = '<span>Sending...</span>';
+      btn.disabled = true;
+      setTimeout(() => {
+        this.classList.add('hidden');
+        document.getElementById('formSuccess').classList.remove('hidden');
+        btn.innerHTML = original;
+        btn.disabled = false;
+      }, 1500);
+    };
+
+    // Demo login/signup
+    document.getElementById('loginForm').onsubmit=e=>{e.preventDefault();alert('Login successful! (demo)');loginModal.classList.remove('active');};
+    document.getElementById('signupForm').onsubmit=e=>{e.preventDefault();alert('Account created! (demo)');signupModal.classList.remove('active');};
+  </script>
+</body>
+</html>
